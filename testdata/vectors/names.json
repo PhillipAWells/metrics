@@ -1,0 +1,379 @@
+{
+	"_comment": "instrumentNames and labelNames: accepted and refused names. prometheusNames: instrument to text 0.0.4 family and sample name. prometheusLabels: attribute key to label name, null when refused.",
+	"instrumentNames": {
+		"valid": [
+			"a",
+			"http.server.requests",
+			"A_b:c-d.9",
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+		],
+		"invalid": [
+			"",
+			"9a",
+			".a",
+			"_a",
+			"a b",
+			"a/b",
+			"é",
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+		]
+	},
+	"labelNames": {
+		"valid": [
+			"a",
+			"_a",
+			"method",
+			"http_status_code",
+			"A9"
+		],
+		"invalid": [
+			"",
+			"9a",
+			"a.b",
+			"a-b",
+			"a:b",
+			"le",
+			"__name__",
+			"otel.metric.overflow",
+			"password",
+			"api_token",
+			"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+		]
+	},
+	"prometheusNames": [
+		{
+			"name": "http.server.requests",
+			"unit": "",
+			"kind": "counter",
+			"family": "http_server_requests",
+			"sample": "http_server_requests_total"
+		},
+		{
+			"name": "http.server.requests",
+			"unit": "1",
+			"kind": "counter",
+			"family": "http_server_requests",
+			"sample": "http_server_requests_total"
+		},
+		{
+			"name": "http.server.requests",
+			"unit": "{request}",
+			"kind": "counter",
+			"family": "http_server_requests",
+			"sample": "http_server_requests_total"
+		},
+		{
+			"name": "http.server.requests_total",
+			"unit": "",
+			"kind": "counter",
+			"family": "http_server_requests",
+			"sample": "http_server_requests_total"
+		},
+		{
+			"name": "http.server.duration",
+			"unit": "s",
+			"kind": "histogram",
+			"family": "http_server_duration_seconds",
+			"sample": "http_server_duration_seconds"
+		},
+		{
+			"name": "http.server.duration_seconds",
+			"unit": "s",
+			"kind": "histogram",
+			"family": "http_server_duration_seconds",
+			"sample": "http_server_duration_seconds"
+		},
+		{
+			"name": "http.server.duration",
+			"unit": "ms",
+			"kind": "histogram",
+			"family": "http_server_duration_milliseconds",
+			"sample": "http_server_duration_milliseconds"
+		},
+		{
+			"name": "db.latency",
+			"unit": "us",
+			"kind": "histogram",
+			"family": "db_latency_microseconds",
+			"sample": "db_latency_microseconds"
+		},
+		{
+			"name": "db.latency",
+			"unit": "ns",
+			"kind": "histogram",
+			"family": "db_latency_nanoseconds",
+			"sample": "db_latency_nanoseconds"
+		},
+		{
+			"name": "uptime",
+			"unit": "s",
+			"kind": "counter",
+			"family": "uptime_seconds",
+			"sample": "uptime_seconds_total"
+		},
+		{
+			"name": "uptime_total",
+			"unit": "s",
+			"kind": "counter",
+			"family": "uptime_seconds",
+			"sample": "uptime_seconds_total"
+		},
+		{
+			"name": "uptime_seconds_total",
+			"unit": "s",
+			"kind": "counter",
+			"family": "uptime_seconds",
+			"sample": "uptime_seconds_total"
+		},
+		{
+			"name": "cpu.time",
+			"unit": "s",
+			"kind": "observable_counter",
+			"family": "cpu_time_seconds",
+			"sample": "cpu_time_seconds_total"
+		},
+		{
+			"name": "process.age",
+			"unit": "min",
+			"kind": "gauge",
+			"family": "process_age_minutes",
+			"sample": "process_age_minutes"
+		},
+		{
+			"name": "job.age",
+			"unit": "h",
+			"kind": "gauge",
+			"family": "job_age_hours",
+			"sample": "job_age_hours"
+		},
+		{
+			"name": "cert.ttl",
+			"unit": "d",
+			"kind": "gauge",
+			"family": "cert_ttl_days",
+			"sample": "cert_ttl_days"
+		},
+		{
+			"name": "net.sent",
+			"unit": "By",
+			"kind": "counter",
+			"family": "net_sent_bytes",
+			"sample": "net_sent_bytes_total"
+		},
+		{
+			"name": "net.sent_bytes",
+			"unit": "By",
+			"kind": "counter",
+			"family": "net_sent_bytes",
+			"sample": "net_sent_bytes_total"
+		},
+		{
+			"name": "mem.used",
+			"unit": "By",
+			"kind": "up_down_counter",
+			"family": "mem_used_bytes",
+			"sample": "mem_used_bytes"
+		},
+		{
+			"name": "mem.limit",
+			"unit": "MiBy",
+			"kind": "gauge",
+			"family": "mem_limit_mebibytes",
+			"sample": "mem_limit_mebibytes"
+		},
+		{
+			"name": "disk.size",
+			"unit": "GBy",
+			"kind": "observable_gauge",
+			"family": "disk_size_gigabytes",
+			"sample": "disk_size_gigabytes"
+		},
+		{
+			"name": "cache.hit",
+			"unit": "1",
+			"kind": "gauge",
+			"family": "cache_hit_ratio",
+			"sample": "cache_hit_ratio"
+		},
+		{
+			"name": "cache.hit_ratio",
+			"unit": "1",
+			"kind": "gauge",
+			"family": "cache_hit_ratio",
+			"sample": "cache_hit_ratio"
+		},
+		{
+			"name": "cache.hit",
+			"unit": "1",
+			"kind": "observable_gauge",
+			"family": "cache_hit_ratio",
+			"sample": "cache_hit_ratio"
+		},
+		{
+			"name": "queue.depth",
+			"unit": "1",
+			"kind": "up_down_counter",
+			"family": "queue_depth",
+			"sample": "queue_depth"
+		},
+		{
+			"name": "queue.wait",
+			"unit": "1",
+			"kind": "histogram",
+			"family": "queue_wait",
+			"sample": "queue_wait"
+		},
+		{
+			"name": "queue.items",
+			"unit": "{item}",
+			"kind": "gauge",
+			"family": "queue_items",
+			"sample": "queue_items"
+		},
+		{
+			"name": "cpu.util",
+			"unit": "%",
+			"kind": "gauge",
+			"family": "cpu_util_percent",
+			"sample": "cpu_util_percent"
+		},
+		{
+			"name": "room.temp",
+			"unit": "Cel",
+			"kind": "gauge",
+			"family": "room_temp_celsius",
+			"sample": "room_temp_celsius"
+		},
+		{
+			"name": "clock.freq",
+			"unit": "Hz",
+			"kind": "gauge",
+			"family": "clock_freq_hertz",
+			"sample": "clock_freq_hertz"
+		},
+		{
+			"name": "net.rate",
+			"unit": "By/s",
+			"kind": "gauge",
+			"family": "net_rate_bytes_per_second",
+			"sample": "net_rate_bytes_per_second"
+		},
+		{
+			"name": "net.rate",
+			"unit": "By/s",
+			"kind": "counter",
+			"family": "net_rate_bytes_per_second",
+			"sample": "net_rate_bytes_per_second_total"
+		},
+		{
+			"name": "speed",
+			"unit": "m/s",
+			"kind": "gauge",
+			"family": "speed_meters_per_second",
+			"sample": "speed_meters_per_second"
+		},
+		{
+			"name": "rate",
+			"unit": "{request}/s",
+			"kind": "gauge",
+			"family": "rate_per_second",
+			"sample": "rate_per_second"
+		},
+		{
+			"name": "rate",
+			"unit": "1/s",
+			"kind": "gauge",
+			"family": "rate_per_second",
+			"sample": "rate_per_second"
+		},
+		{
+			"name": "size",
+			"unit": "By/{request}",
+			"kind": "histogram",
+			"family": "size_bytes",
+			"sample": "size_bytes"
+		},
+		{
+			"name": "power",
+			"unit": "W",
+			"kind": "gauge",
+			"family": "power_watts",
+			"sample": "power_watts"
+		},
+		{
+			"name": "volt",
+			"unit": "V",
+			"kind": "gauge",
+			"family": "volt_volts",
+			"sample": "volt_volts"
+		},
+		{
+			"name": "weird",
+			"unit": "furlong",
+			"kind": "gauge",
+			"family": "weird_furlong",
+			"sample": "weird_furlong"
+		},
+		{
+			"name": "weird",
+			"unit": "a.b",
+			"kind": "gauge",
+			"family": "weird_a_b",
+			"sample": "weird_a_b"
+		},
+		{
+			"name": "a-b.c:d",
+			"unit": "",
+			"kind": "gauge",
+			"family": "a_b_c:d",
+			"sample": "a_b_c:d"
+		},
+		{
+			"name": "a.b.c.d.e",
+			"unit": "",
+			"kind": "counter",
+			"family": "a_b_c_d_e",
+			"sample": "a_b_c_d_e_total"
+		},
+		{
+			"name": "total",
+			"unit": "",
+			"kind": "counter",
+			"family": "total",
+			"sample": "total_total"
+		},
+		{
+			"name": "x_total",
+			"unit": "",
+			"kind": "gauge",
+			"family": "x_total",
+			"sample": "x_total"
+		}
+	],
+	"prometheusLabels": [
+		{
+			"input": "http.request.method",
+			"expected": "http_request_method"
+		},
+		{
+			"input": "9lives",
+			"expected": "_9lives"
+		},
+		{
+			"input": "a:b-c",
+			"expected": "a_b_c"
+		},
+		{
+			"input": "le",
+			"expected": null
+		},
+		{
+			"input": "__name",
+			"expected": null
+		},
+		{
+			"input": "",
+			"expected": null
+		}
+	]
+}

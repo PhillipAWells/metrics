@@ -1,0 +1,20 @@
+/** `@pawells/metrics`: metrics and traces sent as OTLP/HTTP JSON. */
+export { DEFAULT_LIMITS, type ILimits, type TAttributes, type TAttributeValue } from './attributes.js';
+export { SYSTEM_CLOCK, type IClock } from './clock.js';
+export type { ISpanContext } from './context.js';
+export type { IDiagnostic, TDiagnosticHandler, TDropReason, TSignal } from './diagnostics.js';
+export { ExportError, TelemetryError, type TExportFailure, type TTelemetryErrorCode } from './errors.js';
+export { InMemoryExporter } from './export/memory.js';
+export { OtlpExporter, type IOtlpExporterOptions } from './export/otlp-exporter.js';
+export type { IExportContext, IExportResult } from './export/types.js';
+export type { TRandomSource } from './ids.js';
+export type { IDescriptor, IInstrumentOptions, TInstrumentKind } from './metrics/descriptor.js';
+export type { ICounter, IGauge, IHistogram, IObservableGauge, IUpDownCounter, Meter, TLabels, TObserve } from './metrics/instruments.js';
+export type { IHistogramPoint, IMetricExporter, IMetricSnapshot, INumberPoint, TMetricFamily } from './metrics/snapshot.js';
+export type { IFetchInit, IFetchResponse, TFetch } from './platform.js';
+export { Extract, Inject, type TCarrier } from './propagation.js';
+export type { IResource, IResourceOptions } from './resource.js';
+export { AlwaysOff, AlwaysOn, ParentBased, TraceIdRatio, type ISampler, type TSpanKind } from './sampling.js';
+export { Telemetry, type IFlushReport, type ITelemetryOptions, type TExportOutcome } from './telemetry.js';
+export type { ISpan, ISpanData, ISpanEvent, ISpanExporter, ISpanLink, ISpanStatus, TStatusCode } from './trace/span.js';
+export type { ISpanOptions, Tracer } from './trace/tracer.js';

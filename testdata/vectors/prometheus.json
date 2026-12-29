@@ -1,0 +1,261 @@
+{
+	"_comment": "Neutral snapshot to text 0.0.4, compared byte for byte. The strings NaN, +Inf and -Inf stand for those values.",
+	"cases": [
+		{
+			"name": "counter",
+			"targetInfo": false,
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": [
+					{
+						"scope": "http",
+						"name": "http.server.requests",
+						"kind": "counter",
+						"description": "Requests served.",
+						"unit": "",
+						"points": [
+							{
+								"attributes": {
+									"code": "200",
+									"http_method": "GET"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": 41
+							},
+							{
+								"attributes": {
+									"code": "500",
+									"http_method": "POST"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": 2
+							}
+						]
+					}
+				]
+			},
+			"expected": "# HELP http_server_requests_total Requests served.\n# TYPE http_server_requests_total counter\nhttp_server_requests_total{code=\"200\",http_method=\"GET\"} 41\nhttp_server_requests_total{code=\"500\",http_method=\"POST\"} 2\n"
+		},
+		{
+			"name": "empty",
+			"targetInfo": false,
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": []
+			},
+			"expected": ""
+		},
+		{
+			"name": "gauge",
+			"targetInfo": false,
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": [
+					{
+						"scope": "cache",
+						"name": "cache.hit",
+						"kind": "gauge",
+						"description": "Cache hit ratio.",
+						"unit": "1",
+						"points": [
+							{
+								"attributes": {},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": 0.875
+							},
+							{
+								"attributes": {
+									"tier": "l2"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": "NaN"
+							},
+							{
+								"attributes": {
+									"tier": "l3"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": "+Inf"
+							},
+							{
+								"attributes": {
+									"tier": "l4"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": "-Inf"
+							},
+							{
+								"attributes": {
+									"tier": "l5"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": 4
+							}
+						]
+					}
+				]
+			},
+			"expected": "# HELP cache_hit_ratio Cache hit ratio.\n# TYPE cache_hit_ratio gauge\ncache_hit_ratio 0.875\ncache_hit_ratio{tier=\"l2\"} NaN\ncache_hit_ratio{tier=\"l3\"} +Inf\ncache_hit_ratio{tier=\"l4\"} -Inf\ncache_hit_ratio{tier=\"l5\"} 4\n"
+		},
+		{
+			"name": "histogram",
+			"targetInfo": false,
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": [
+					{
+						"scope": "rpc",
+						"name": "rpc.latency",
+						"kind": "histogram",
+						"description": "Call latency.",
+						"unit": "s",
+						"points": [
+							{
+								"attributes": {
+									"method": "get"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"count": 10,
+								"sum": 12.5,
+								"bounds": [
+									0.1,
+									0.5,
+									1
+								],
+								"bucketCounts": [
+									1,
+									2,
+									3,
+									4
+								]
+							},
+							{
+								"attributes": {
+									"method": "put"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"count": 0,
+								"sum": 0,
+								"bounds": [
+									0.1,
+									0.5,
+									1
+								],
+								"bucketCounts": [
+									0,
+									0,
+									0,
+									0
+								]
+							}
+						]
+					}
+				]
+			},
+			"expected": "# HELP rpc_latency_seconds Call latency.\n# TYPE rpc_latency_seconds histogram\nrpc_latency_seconds_bucket{method=\"get\",le=\"0.1\"} 1\nrpc_latency_seconds_bucket{method=\"get\",le=\"0.5\"} 3\nrpc_latency_seconds_bucket{method=\"get\",le=\"1\"} 6\nrpc_latency_seconds_bucket{method=\"get\",le=\"+Inf\"} 10\nrpc_latency_seconds_sum{method=\"get\"} 12.5\nrpc_latency_seconds_count{method=\"get\"} 10\nrpc_latency_seconds_bucket{method=\"put\",le=\"0.1\"} 0\nrpc_latency_seconds_bucket{method=\"put\",le=\"0.5\"} 0\nrpc_latency_seconds_bucket{method=\"put\",le=\"1\"} 0\nrpc_latency_seconds_bucket{method=\"put\",le=\"+Inf\"} 0\nrpc_latency_seconds_sum{method=\"put\"} 0\nrpc_latency_seconds_count{method=\"put\"} 0\n"
+		},
+		{
+			"name": "target info",
+			"targetInfo": true,
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": [
+					{
+						"scope": "http",
+						"name": "http.server.requests",
+						"kind": "counter",
+						"description": "Requests served.",
+						"unit": "",
+						"points": [
+							{
+								"attributes": {
+									"code": "200",
+									"http_method": "GET"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": 41
+							},
+							{
+								"attributes": {
+									"code": "500",
+									"http_method": "POST"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": 2
+							}
+						]
+					}
+				]
+			},
+			"expected": "# HELP target_info Target metadata\n# TYPE target_info gauge\ntarget_info{service_name=\"checkout\",service_version=\"1.4.2\"} 1\n# HELP http_server_requests_total Requests served.\n# TYPE http_server_requests_total counter\nhttp_server_requests_total{code=\"200\",http_method=\"GET\"} 41\nhttp_server_requests_total{code=\"500\",http_method=\"POST\"} 2\n"
+		},
+		{
+			"name": "up-down counter",
+			"targetInfo": false,
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": [
+					{
+						"scope": "worker",
+						"name": "queue.depth",
+						"kind": "up_down_counter",
+						"description": "Items queued.",
+						"unit": "1",
+						"points": [
+							{
+								"attributes": {
+									"queue": "jobs"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": -3
+							}
+						]
+					}
+				]
+			},
+			"expected": "# HELP queue_depth Items queued.\n# TYPE queue_depth gauge\nqueue_depth{queue=\"jobs\"} -3\n"
+		}
+	]
+}

@@ -115,10 +115,26 @@ export function StripUrl(url: string): string {
 	return start + authority.slice(authority.lastIndexOf('@') + 1) + (slash < 0 ? '' : rest.slice(slash));
 }
 
+/** Quotes and brackets that close the text around a URL. */
+const CLOSERS = new Set(['"', "'", ')', ']', '}']);
+
+/**
+ * Strips what follows a "scheme:" up to the next space or angle bracket. That run may hold further
+ * URLs, as in compact JSON, and each loses its user info. The first query or fragment ends it.
+ */
+function StripRun(run: string): string {
+	let end = run.length;
+	while (end > 0 && CLOSERS.has(run.charAt(end - 1))) end--;
+	const [head = ''] = run.slice(0, end).split(/[?#]/, 1);
+	const urls = head.split('://').map((part, index) => (index === 0 ? StripUrl(part) : StripUrl(`//${part}`).slice(2)));
+	return urls.join('://') + run.slice(end);
+}
+
 /** Strips every `scheme://` URL found in free text. */
 export function RedactText(text: string): string {
-	// Matching from "://" keeps the scan linear in the length of the text.
-	return text.replace(/:(\/\/[^\s"'<>]*)/g, (_match, rest: string) => `:${StripUrl(rest)}`);
+	// Matching from "://" keeps the scan linear in the length of the text. A quote does not end a
+	// URL: it is legal in a path and in user info.
+	return text.replace(/:(\/\/[^\s<>]*)/g, (_match, run: string) => `:${StripRun(run)}`);
 }
 
 const URL_KEYS = new Set(['url.full', 'url.original', 'url.path', 'http.url', 'http.target']);
@@ -127,5 +143,6 @@ const QUERY_KEYS = new Set(['url.query', 'http.query']);
 /** The text to store for a string under `key`. */
 export function RedactString(key: string, value: string): string {
 	if (IsSensitiveKey(key) || QUERY_KEYS.has(key)) return REDACTED;
-	return URL_KEYS.has(key) ? StripUrl(RedactText(value)) : RedactText(value);
+	// Stripped first: the whole value is one URL, so its query may hold spaces and angle brackets.
+	return RedactText(URL_KEYS.has(key) ? StripUrl(value) : value);
 }

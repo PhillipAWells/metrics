@@ -40,20 +40,28 @@ export function EncodeMetric(family: TMetricFamily, temporality: TTemporality): 
 	return { name, ...(description === '' ? {} : { description }), ...(unit === '' ? {} : { unit }), ...data };
 }
 
+/** One OTLP `ScopeMetrics`. */
+export function EncodeScope(name: string, metrics: object[]): object {
+	return { scope: { name }, metrics };
+}
+
+/** The request around the scopes of one resource. */
+export function EncodeResource(resource: IMetricSnapshot['resource'], scopeMetrics: object[]): object {
+	return { resourceMetrics: [{ resource: { attributes: KeyValues(resource.attributes) }, scopeMetrics }] };
+}
+
 /** An `ExportMetricsServiceRequest`, scopes in sorted order. */
 export function EncodeMetrics(snapshot: IMetricSnapshot, temporality: TTemporality = 2): object {
 	const families = snapshot.families.filter((family) => family.points.length > 0);
 	if (families.length === 0) return { resourceMetrics: [] };
 	const scopes = GroupBy(families, (family) => family.scope);
-	return {
-		resourceMetrics: [
-			{
-				resource: { attributes: KeyValues(snapshot.resource.attributes) },
-				scopeMetrics: [...scopes.keys()].sort().map((name) => ({
-					scope: { name },
-					metrics: (scopes.get(name) as TMetricFamily[]).map((family) => EncodeMetric(family, temporality)),
-				})),
-			},
-		],
-	};
+	return EncodeResource(
+		snapshot.resource,
+		[...scopes.keys()].sort().map((name) =>
+			EncodeScope(
+				name,
+				(scopes.get(name) as TMetricFamily[]).map((family) => EncodeMetric(family, temporality)),
+			),
+		),
+	);
 }

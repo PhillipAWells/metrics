@@ -5,7 +5,7 @@ import { After, GlobalFetch, MonotonicMs, type TFetch } from '../platform.js';
 import type { ISpanData, ISpanExporter } from '../trace/span.js';
 import { ParseEndpoint } from './endpoint.js';
 import { PartialSuccess } from './otlp-common.js';
-import { EncodeMetric, EncodeMetrics } from './otlp-metrics.js';
+import { EncodeMetric, EncodeMetrics, EncodeResource, EncodeScope } from './otlp-metrics.js';
 import { EncodeSpan, EncodeTraces } from './otlp-traces.js';
 import { BackoffDelay, Breaker, ClassifyStatus, MAX_RETRIES } from './retry.js';
 import { Send } from './transport.js';
@@ -61,7 +61,8 @@ function Subtract(point: TSeriesPoint, last: TSeriesPoint | undefined): TSeriesP
 
 /**
  * Sends OTLP/HTTP JSON. One object serves as metric and as span exporter. Exports of one signal
- * run one after another; a keepalive export starts at once and is tried once.
+ * run one after another; a keepalive export starts at once and is tried once. It reaches `fetch`
+ * before returning only when `headers` is not a promise.
  */
 export class OtlpExporter implements IMetricExporter, ISpanExporter {
 	private readonly _Options: IOtlpExporterOptions;
@@ -134,9 +135,9 @@ export class OtlpExporter implements IMetricExporter, ISpanExporter {
 		const delivered: [string, TSeriesPoint][] = [];
 		const families: TMetricFamily[] = [];
 		const room = context.budget?.remaining;
-		let size = room === undefined ? 0 : Utf8Length(JSON.stringify(EncodeMetrics({ resource: snapshot.resource, families: [] })));
+		let size = room === undefined ? 0 : Utf8Length(JSON.stringify(EncodeResource(snapshot.resource, [])));
+		const scopes = new Set<string>();
 		let dropped = 0;
-		let envelope = true;
 		for (const family of snapshot.families) {
 			const { name, kind } = family.descriptor;
 			const subtract = delta && (kind === 'counter' || kind === 'histogram');
@@ -153,14 +154,15 @@ export class OtlpExporter implements IMetricExporter, ISpanExporter {
 			const output = { ...family, points } as TMetricFamily;
 			if (room !== undefined) {
 				const encoded = Utf8Length(JSON.stringify(EncodeMetric(output, delta ? 1 : 2)));
-				// The first family also pays for the resource and scope around it.
-				const cost = encoded + 1 + (envelope ? 512 : 64);
+				// The first family of a scope also pays for the scope around it. Each adds a comma.
+				const scope = scopes.has(family.scope) ? 0 : Utf8Length(JSON.stringify(EncodeScope(family.scope, []))) + 1;
+				const cost = encoded + 1 + scope;
 				if (size + cost > room) {
 					dropped += points.length;
 					continue;
 				}
 				size += cost;
-				envelope = false;
+				scopes.add(family.scope);
 			}
 			families.push(output);
 			for (const [key, point] of sent) next.set(key, point);

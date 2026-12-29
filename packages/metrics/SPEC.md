@@ -30,7 +30,7 @@ new Telemetry({
 });
 ```
 
-- Throws `invalid_config` without a `serviceName`, and `missing_random` when there are span exporters, no `random` and no `crypto.getRandomValues`. Without span exporters and without a source, ids come from a counter; such spans record nothing.
+- Throws `invalid_config` without a `serviceName` or with a bad limit, and `missing_random` when there are span exporters, no `random` and no `crypto.getRandomValues`. Without span exporters and without a source, ids come from a counter; such spans record nothing.
 - `sampler` defaults to `ParentBased(AlwaysOn)` with a span exporter and `AlwaysOff` without.
 - `clock` is `{ Now(): number; Monotonic(): number }` in milliseconds. `random` is `(bytes: Uint8Array) => void`.
 - An interval of 0 disables that timer. A flush that is still running is skipped, per exporter.
@@ -61,6 +61,8 @@ new Telemetry({
 | `batchSize`                                | 512     |
 | `exportTimeoutMs`                          | 30 000  |
 
+A limit is a positive integer; `maxAttributes`, `maxArrayLength`, `maxEventsPerSpan`, `maxLinksPerSpan`, `maxAttributesPerEvent`, `maxInstruments` and `queueSize` may also be 0. An `undefined` limit keeps its default; any other value throws `invalid_config`.
+
 ### Drop reasons
 
 `unknown_label`, `invalid_value`, `limits`, `cardinality`, `callback_error`, `export_failed`, `queue_full`, `rejected`, `circuit_open`. `onDiagnostic` is called synchronously for each; a throwing handler is contained and is not re-entered.
@@ -84,7 +86,7 @@ Scope `pawells-metrics`, present in `Collect()` once they have a value and not c
 - Keys are not empty, have no control characters and are at most 256 bytes. Beyond the count limit, the keys sorting last are dropped.
 - Over-long strings are cut at a character boundary and end in `...`. Control characters are escaped. Non-finite numbers become `NaN`, `+Inf` or `-Inf`.
 - A sensitive key has its value replaced by `[REDACTED]`. The rule is that of `testdata/vectors/sensitive-keys.json`: the key is split into words at separators, case changes and digits; it is sensitive when the joined words contain a keyword such as `password`, `secret`, `token`, `apikey`, `authorization`, `cookie` or `privatekey`, or one word is `key`, `pin`, `auth`, `session`, `sig` and the like.
-- `scheme://` URLs in strings lose user info, query and fragment. So do the values of `url.full`, `url.original`, `url.path`, `http.url` and `http.target`, relative ones too. `url.query` and `http.query` are redacted whole.
+- `scheme://` URLs in strings lose user info, query and fragment. In free text a URL ends at whitespace, `<` or `>`, not at a quote; closing quotes and brackets at its end are kept, and a query or fragment takes the rest of that run with it. The values of `url.full`, `url.original`, `url.path`, `http.url` and `http.target`, relative ones too, are one URL each: everything from the first `?` or `#` is removed. `url.query` and `http.query` are redacted whole.
 - **Values are not scanned for secrets.** A secret in a message, or under an innocent key, is sent as it is.
 
 ## Metrics
@@ -172,7 +174,7 @@ It serves as metric and as span exporter. `headers` is a record or a function re
 
 #### Keepalive
 
-`ForceFlush({ keepalive: true })` starts every request before it returns, metrics first, each tried once with `keepalive`. All of them together hold at most 60 KiB, because browsers limit keepalive bodies to 64 KiB. An instrument or span that does not fit is left out and counted under `limits`.
+`ForceFlush({ keepalive: true })` sends each request once with `keepalive`, metrics first. It starts every request before it returns only when `headers` is a record or a function that returns one. With a function that returns a promise, no request has started when it returns and a closing page can lose the data, so keepalive use needs synchronous headers. All of them together hold at most 60 KiB, because browsers limit keepalive bodies to 64 KiB. An instrument or span that does not fit is left out and counted under `limits`.
 
 ## Prometheus
 

@@ -71,7 +71,12 @@ describe('telemetry', () => {
 		await vi.advanceTimersByTimeAsync(10_000);
 		const report = await flush;
 		expect(report.ok).toBe(false);
-		expect(report.exports.map((entry) => entry.outcome)).toEqual(['timed_out', 'failed', 'ok', 'ok'].slice(0, report.exports.length));
+		expect(report.exports).toEqual([
+			{ signal: 'metrics', exporter: 0, outcome: 'timed_out' },
+			{ signal: 'metrics', exporter: 1, outcome: 'failed' },
+			{ signal: 'metrics', exporter: 2, outcome: 'ok' },
+			{ signal: 'traces', exporter: 0, outcome: 'ok' },
+		]);
 		expect(JSON.stringify(telemetry.Diagnostics())).not.toContain('secret');
 		expect(memory.Spans).toEqual([]);
 		const stop = telemetry.Shutdown({ timeoutMs: 100 });
@@ -120,11 +125,35 @@ describe('telemetry', () => {
 
 	it('bounds a hanging Shutdown', async () => {
 		vi.useFakeTimers();
-		const never = () => new Promise<void>(() => undefined);
+		const never = vi.fn(() => new Promise<void>(() => undefined));
 		const { telemetry } = Setup({ metricExporters: [{ Export: () => undefined, Shutdown: never }] });
 		const stop = telemetry.Shutdown({ timeoutMs: 50 });
 		await vi.advanceTimersByTimeAsync(50);
 		expect((await stop).ok).toBe(true);
+		expect(never).toHaveBeenCalledTimes(1);
+	});
+
+	it.each([
+		{ batchSize: NaN },
+		{ batchSize: 0 },
+		{ queueSize: NaN },
+		{ queueSize: -1 },
+		{ queueSize: Infinity },
+		{ exportTimeoutMs: 0 },
+		{ maxValueBytes: 1.5 },
+		{ maxAttributes: -1 },
+	])('refuses the limit %o', (limits) => {
+		expect(() => Setup({ limits })).toThrow('invalid config');
+	});
+
+	it('takes zero where it means none and ignores undefined limits', async () => {
+		const none = { maxAttributes: 0, maxArrayLength: 0, maxEventsPerSpan: 0, maxLinksPerSpan: 0 };
+		await Setup({ limits: { ...none, maxAttributesPerEvent: 0, maxInstruments: 0, queueSize: 0 } }).telemetry.Shutdown();
+		const { memory, telemetry } = Setup({ limits: { batchSize: undefined } as unknown as ITelemetryOptions['limits'] & object });
+		telemetry.Tracer('t').StartSpan('s').End();
+		await telemetry.ForceFlush();
+		expect(memory.Spans).toHaveLength(1);
+		await telemetry.Shutdown();
 	});
 
 	it('starts keepalive requests at once, metrics first', async () => {

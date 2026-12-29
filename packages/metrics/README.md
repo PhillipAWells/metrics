@@ -96,7 +96,7 @@ document.addEventListener('visibilitychange', () => {
 });
 ```
 
-A keepalive flush sends at most 60 KiB and counts what it drops.
+A keepalive flush sends at most 60 KiB and counts what it drops. Its requests start before the page goes away only when the exporter `headers` are synchronous (a record, or a function that returns one, not a promise).
 
 ## Browser metrics need delta and a collector
 

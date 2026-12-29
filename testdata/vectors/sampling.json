@@ -1,0 +1,717 @@
+{
+	"_comment": "TraceIdRatio decisions. R is the last 7 bytes of the trace id (big-endian); sampled iff R < floor(ratio * 2^56). decisions[i] belongs to ratios[i].",
+	"ratios": [
+		0,
+		0.1,
+		0.25,
+		0.5,
+		0.9,
+		1
+	],
+	"cases": [
+		{
+			"traceId": "ffffffffffffffffffffffffffffffff",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				false,
+				true
+			]
+		},
+		{
+			"traceId": "ffffffffffffffffff00000000000000",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "00000000000000000000000000000001",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "aaaaaaaaaaaaaaaaaa00ffffffffffff",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "11111111111111111101000000000000",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "11111111111111111100ffffffffffff",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "22222222222222222280000000000000",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "2222222222222222227fffffffffffff",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "3333333333333333333fffffffffffff",
+			"decisions": [
+				false,
+				false,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "33333333333333333340000000000000",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "3333333333333333337fffffffffffff",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "33333333333333333380000000000000",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "33333333333333333319999999999999",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "3333333333333333331999999999999a",
+			"decisions": [
+				false,
+				false,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "333333333333333333e6666666666667",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "333333333333333333e6666666666668",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				false,
+				true
+			]
+		},
+		{
+			"traceId": "d8d203c7b1699f9748b617e2e42e3339",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "23e907b820423021051e23f101a64535",
+			"decisions": [
+				false,
+				false,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "58552d7af2f2cf2bec68b13c323843d4",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "ee2c8b9913e56dce7d3a6ee2d271e8fa",
+			"decisions": [
+				false,
+				false,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "0e4a088b02321d60853f6a537c124481",
+			"decisions": [
+				false,
+				false,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "6ba028f2ced09fe78ac8b34366750225",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "916450e7fa67314af65bc2be0697a50c",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "9ceaacc4903855be15ccc27dff38126c",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "2c96308cdbb8ef396259e267f83e6404",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "425152c93f2a7f22aba8911e52c7985a",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "447d4400a112f15e320f1225e5569358",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "2acceb07385ddb35138207caa0fcfbea",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "12ef0139ce4612a062bdd719b8dd003a",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "757d6f9922ee4df74c9e00a5b0dbbff9",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "62c07dae30dfc8b8a8b3fc8545a8f7ad",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "03d5882e799a13d30bec8c2b774cd51c",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				false,
+				true
+			]
+		},
+		{
+			"traceId": "26579c96be1238494b46e91cfa8b8ba6",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "6a8c4979b5d0f64cc3a0219fcc5e7751",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "6d5471042c9fbfbd126c512ccbc1dd94",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "8486040bf28c7a89ce84ad32f318cafa",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "156228ed228007ed1b3c65a5c91135a3",
+			"decisions": [
+				false,
+				false,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "3555f9d3122a02d68f0327d97f6f392e",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "13bd73b9a698238be84c975b4f8f343c",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "027640c5c1c22a7103c7a4da8f4d2d75",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "7c81aad270fc6f7aef697218d7e256e5",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "7337d33e12b7bb09e0c0e8b461ecdd07",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "a16d4538f13384b20ba85e387ca8b920",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "0592099fd937789dd74bf8b82eed080a",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "dfbd26ba318ac7f47fc6248a432067da",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "93f120227eb1fae2f9b3f1761915a0f9",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "efd421fbfe83b0e5b7bd7bbb4c5e5916",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "5b206f2850bc2e78991b4a473388bc5b",
+			"decisions": [
+				false,
+				false,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "b0265530d8081882694b4987fc4e1413",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "c9e56fd39b5311d2adb048696adb233e",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "6db2aae740687f0c92f3b57886733631",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				false,
+				true
+			]
+		},
+		{
+			"traceId": "31e05d884f1b7f5c13404ba7f9167483",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "88af5c72c1a610dce5da5c0e32975331",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "1e5ae7ca87e67659b7413a3ad910281d",
+			"decisions": [
+				false,
+				false,
+				false,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "3f08a2967ae7c3295893bcfbadade13c",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "6acd53539b60129dfbfe3a8428ca818c",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				false,
+				true
+			]
+		},
+		{
+			"traceId": "0e359e1649f654c6ca075f04be6c2e50",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "602bb959ee92266a6521e1c2719255f4",
+			"decisions": [
+				false,
+				false,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "da0c82da69f4db792c316192043e4bb7",
+			"decisions": [
+				false,
+				false,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "1229cd62c29c2326083ca7b2cde6187b",
+			"decisions": [
+				false,
+				false,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "bec49c318b0a2c48fef17fdab105e8e8",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				false,
+				true
+			]
+		},
+		{
+			"traceId": "31bd7dde9dfc496a4d9449fc6c630f8f",
+			"decisions": [
+				false,
+				false,
+				false,
+				false,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "8c75558fea585b8db50e437776f5e34d",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		},
+		{
+			"traceId": "69d4a0e80bf4338d890275f9c4bd38d5",
+			"decisions": [
+				false,
+				true,
+				true,
+				true,
+				true,
+				true
+			]
+		}
+	]
+}

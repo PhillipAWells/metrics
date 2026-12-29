@@ -1,0 +1,329 @@
+{
+	"_comment": "Whether an attribute or label key names a sensitive value.",
+	"cases": [
+		{
+			"key": "password",
+			"sensitive": true
+		},
+		{
+			"key": "PASSWORD",
+			"sensitive": true
+		},
+		{
+			"key": "passwd",
+			"sensitive": true
+		},
+		{
+			"key": "pwd",
+			"sensitive": true
+		},
+		{
+			"key": "db_pass",
+			"sensitive": true
+		},
+		{
+			"key": "pw",
+			"sensitive": true
+		},
+		{
+			"key": "passphrase",
+			"sensitive": true
+		},
+		{
+			"key": "secret",
+			"sensitive": true
+		},
+		{
+			"key": "client_secret",
+			"sensitive": true
+		},
+		{
+			"key": "Client_Secret",
+			"sensitive": true
+		},
+		{
+			"key": "token",
+			"sensitive": true
+		},
+		{
+			"key": "auth_token",
+			"sensitive": true
+		},
+		{
+			"key": "x-api-key",
+			"sensitive": true
+		},
+		{
+			"key": "api_key",
+			"sensitive": true
+		},
+		{
+			"key": "apiKey",
+			"sensitive": true
+		},
+		{
+			"key": "secret_key",
+			"sensitive": true
+		},
+		{
+			"key": "authorization",
+			"sensitive": true
+		},
+		{
+			"key": "auth",
+			"sensitive": true
+		},
+		{
+			"key": "credential",
+			"sensitive": true
+		},
+		{
+			"key": "cookie",
+			"sensitive": true
+		},
+		{
+			"key": "set-cookie",
+			"sensitive": true
+		},
+		{
+			"key": "connectionString",
+			"sensitive": true
+		},
+		{
+			"key": "ssn",
+			"sensitive": true
+		},
+		{
+			"key": "social_security",
+			"sensitive": true
+		},
+		{
+			"key": "credit_card",
+			"sensitive": true
+		},
+		{
+			"key": "card_number",
+			"sensitive": true
+		},
+		{
+			"key": "cvv",
+			"sensitive": true
+		},
+		{
+			"key": "cvv2",
+			"sensitive": true
+		},
+		{
+			"key": "cardCvv",
+			"sensitive": true
+		},
+		{
+			"key": "cvc",
+			"sensitive": true
+		},
+		{
+			"key": "pin",
+			"sensitive": true
+		},
+		{
+			"key": "userPIN",
+			"sensitive": true
+		},
+		{
+			"key": "user-pin",
+			"sensitive": true
+		},
+		{
+			"key": "pin1",
+			"sensitive": true
+		},
+		{
+			"key": "privateKey",
+			"sensitive": true
+		},
+		{
+			"key": "PrivateKey",
+			"sensitive": true
+		},
+		{
+			"key": "private.key",
+			"sensitive": true
+		},
+		{
+			"key": "PRIVATE KEY",
+			"sensitive": true
+		},
+		{
+			"key": "privatekey",
+			"sensitive": true
+		},
+		{
+			"key": "ACCESSKEY",
+			"sensitive": true
+		},
+		{
+			"key": "awsAccessKeyId",
+			"sensitive": true
+		},
+		{
+			"key": "key",
+			"sensitive": true
+		},
+		{
+			"key": "key_id",
+			"sensitive": true
+		},
+		{
+			"key": "primary_key",
+			"sensitive": true
+		},
+		{
+			"key": "sortKey",
+			"sensitive": true
+		},
+		{
+			"key": "my_big_key",
+			"sensitive": true
+		},
+		{
+			"key": "sessionId",
+			"sensitive": true
+		},
+		{
+			"key": "session",
+			"sensitive": true
+		},
+		{
+			"key": "sid",
+			"sensitive": true
+		},
+		{
+			"key": "jwt",
+			"sensitive": true
+		},
+		{
+			"key": "bearer",
+			"sensitive": true
+		},
+		{
+			"key": "signature",
+			"sensitive": true
+		},
+		{
+			"key": "sig",
+			"sensitive": true
+		},
+		{
+			"key": "dsn",
+			"sensitive": true
+		},
+		{
+			"key": "isPrivate",
+			"sensitive": true
+		},
+		{
+			"key": "userPassword",
+			"sensitive": true
+		},
+		{
+			"key": "pássword",
+			"sensitive": true
+		},
+		{
+			"key": "ｐassword",
+			"sensitive": true
+		},
+		{
+			"key": "рassword",
+			"sensitive": true
+		},
+		{
+			"key": "username",
+			"sensitive": false
+		},
+		{
+			"key": "path",
+			"sensitive": false
+		},
+		{
+			"key": "timestamp",
+			"sensitive": false
+		},
+		{
+			"key": "message",
+			"sensitive": false
+		},
+		{
+			"key": "statusCode",
+			"sensitive": false
+		},
+		{
+			"key": "monkey",
+			"sensitive": false
+		},
+		{
+			"key": "turkey",
+			"sensitive": false
+		},
+		{
+			"key": "keyboard",
+			"sensitive": false
+		},
+		{
+			"key": "spinning",
+			"sensitive": false
+		},
+		{
+			"key": "pinned",
+			"sensitive": false
+		},
+		{
+			"key": "pins",
+			"sensitive": false
+		},
+		{
+			"key": "pinterest",
+			"sensitive": false
+		},
+		{
+			"key": "shipping",
+			"sensitive": false
+		},
+		{
+			"key": "author",
+			"sensitive": false
+		},
+		{
+			"key": "inside",
+			"sensitive": false
+		},
+		{
+			"key": "signal",
+			"sensitive": false
+		},
+		{
+			"key": "compass",
+			"sensitive": false
+		},
+		{
+			"key": "bypass",
+			"sensitive": false
+		},
+		{
+			"key": "passenger",
+			"sensitive": false
+		},
+		{
+			"key": "className",
+			"sensitive": false
+		},
+		{
+			"key": "method",
+			"sensitive": false
+		},
+		{
+			"key": "route",
+			"sensitive": false
+		}
+	]
+}

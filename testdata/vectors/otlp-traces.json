@@ -1,0 +1,382 @@
+{
+	"_comment": "Neutral spans to ExportTraceServiceRequest. Numbers follow the rule of otlp-metrics.json.",
+	"cases": [
+		{
+			"name": "basic",
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"spans": [
+					{
+						"scope": "http",
+						"traceId": "abababababababababababababababab",
+						"spanId": "0101010101010101",
+						"name": "GET /cart",
+						"kind": "server",
+						"startTimeUnixNano": "1700000000000000000",
+						"endTimeUnixNano": "1700000000250000000",
+						"attributes": {
+							"cache.hit": true,
+							"http.method": "GET",
+							"http.status_code": 200,
+							"ratio": 0.5
+						},
+						"events": [],
+						"links": [],
+						"status": {
+							"code": "unset"
+						}
+					},
+					{
+						"scope": "http",
+						"traceId": "abababababababababababababababab",
+						"spanId": "0202020202020202",
+						"name": "db.query",
+						"kind": "server",
+						"startTimeUnixNano": "1700000000000000000",
+						"endTimeUnixNano": "1700000000250000000",
+						"attributes": {},
+						"events": [],
+						"links": [],
+						"status": {
+							"code": "ok"
+						},
+						"parentSpanId": "0101010101010101"
+					}
+				]
+			},
+			"expected": {
+				"resourceSpans": [
+					{
+						"resource": {
+							"attributes": [
+								{
+									"key": "service.name",
+									"value": {
+										"stringValue": "checkout"
+									}
+								},
+								{
+									"key": "service.version",
+									"value": {
+										"stringValue": "1.4.2"
+									}
+								}
+							]
+						},
+						"scopeSpans": [
+							{
+								"scope": {
+									"name": "http"
+								},
+								"spans": [
+									{
+										"traceId": "abababababababababababababababab",
+										"spanId": "0101010101010101",
+										"name": "GET /cart",
+										"kind": 2,
+										"startTimeUnixNano": "1700000000000000000",
+										"endTimeUnixNano": "1700000000250000000",
+										"attributes": [
+											{
+												"key": "cache.hit",
+												"value": {
+													"boolValue": true
+												}
+											},
+											{
+												"key": "http.method",
+												"value": {
+													"stringValue": "GET"
+												}
+											},
+											{
+												"key": "http.status_code",
+												"value": {
+													"intValue": "200"
+												}
+											},
+											{
+												"key": "ratio",
+												"value": {
+													"doubleValue": 0.5
+												}
+											}
+										],
+										"droppedAttributesCount": 0,
+										"events": [],
+										"droppedEventsCount": 0,
+										"links": [],
+										"droppedLinksCount": 0,
+										"status": {
+											"code": 0
+										}
+									},
+									{
+										"traceId": "abababababababababababababababab",
+										"spanId": "0202020202020202",
+										"parentSpanId": "0101010101010101",
+										"name": "db.query",
+										"kind": 2,
+										"startTimeUnixNano": "1700000000000000000",
+										"endTimeUnixNano": "1700000000250000000",
+										"attributes": [],
+										"droppedAttributesCount": 0,
+										"events": [],
+										"droppedEventsCount": 0,
+										"links": [],
+										"droppedLinksCount": 0,
+										"status": {
+											"code": 1
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "empty",
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"spans": []
+			},
+			"expected": {
+				"resourceSpans": []
+			}
+		},
+		{
+			"name": "error status",
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"spans": [
+					{
+						"scope": "http",
+						"traceId": "abababababababababababababababab",
+						"spanId": "0404040404040404",
+						"name": "POST /pay",
+						"kind": "server",
+						"startTimeUnixNano": "1700000000000000000",
+						"endTimeUnixNano": "1700000000250000000",
+						"attributes": {},
+						"events": [],
+						"links": [],
+						"status": {
+							"code": "error",
+							"message": "upstream failed"
+						}
+					}
+				]
+			},
+			"expected": {
+				"resourceSpans": [
+					{
+						"resource": {
+							"attributes": [
+								{
+									"key": "service.name",
+									"value": {
+										"stringValue": "checkout"
+									}
+								},
+								{
+									"key": "service.version",
+									"value": {
+										"stringValue": "1.4.2"
+									}
+								}
+							]
+						},
+						"scopeSpans": [
+							{
+								"scope": {
+									"name": "http"
+								},
+								"spans": [
+									{
+										"traceId": "abababababababababababababababab",
+										"spanId": "0404040404040404",
+										"name": "POST /pay",
+										"kind": 2,
+										"startTimeUnixNano": "1700000000000000000",
+										"endTimeUnixNano": "1700000000250000000",
+										"attributes": [],
+										"droppedAttributesCount": 0,
+										"events": [],
+										"droppedEventsCount": 0,
+										"links": [],
+										"droppedLinksCount": 0,
+										"status": {
+											"code": 2,
+											"message": "upstream failed"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "events and links",
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"spans": [
+					{
+						"scope": "queue",
+						"traceId": "abababababababababababababababab",
+						"spanId": "0303030303030303",
+						"name": "process",
+						"kind": "server",
+						"startTimeUnixNano": "1700000000000000000",
+						"endTimeUnixNano": "1700000000250000000",
+						"attributes": {},
+						"events": [
+							{
+								"timeUnixNano": "1700000000100000000",
+								"name": "retry",
+								"attributes": {
+									"attempt": 2
+								}
+							},
+							{
+								"timeUnixNano": "1700000000200000000",
+								"name": "done",
+								"attributes": {}
+							}
+						],
+						"links": [
+							{
+								"traceId": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+								"spanId": "0909090909090909",
+								"traceState": "vendor=opaque",
+								"attributes": {
+									"rel": "follows"
+								}
+							},
+							{
+								"traceId": "efefefefefefefefefefefefefefefef",
+								"spanId": "0a0a0a0a0a0a0a0a",
+								"attributes": {}
+							}
+						],
+						"status": {
+							"code": "unset"
+						}
+					}
+				]
+			},
+			"expected": {
+				"resourceSpans": [
+					{
+						"resource": {
+							"attributes": [
+								{
+									"key": "service.name",
+									"value": {
+										"stringValue": "checkout"
+									}
+								},
+								{
+									"key": "service.version",
+									"value": {
+										"stringValue": "1.4.2"
+									}
+								}
+							]
+						},
+						"scopeSpans": [
+							{
+								"scope": {
+									"name": "queue"
+								},
+								"spans": [
+									{
+										"traceId": "abababababababababababababababab",
+										"spanId": "0303030303030303",
+										"name": "process",
+										"kind": 2,
+										"startTimeUnixNano": "1700000000000000000",
+										"endTimeUnixNano": "1700000000250000000",
+										"attributes": [],
+										"droppedAttributesCount": 0,
+										"events": [
+											{
+												"timeUnixNano": "1700000000100000000",
+												"name": "retry",
+												"attributes": [
+													{
+														"key": "attempt",
+														"value": {
+															"intValue": "2"
+														}
+													}
+												],
+												"droppedAttributesCount": 0
+											},
+											{
+												"timeUnixNano": "1700000000200000000",
+												"name": "done",
+												"attributes": [],
+												"droppedAttributesCount": 0
+											}
+										],
+										"droppedEventsCount": 0,
+										"links": [
+											{
+												"traceId": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+												"spanId": "0909090909090909",
+												"traceState": "vendor=opaque",
+												"attributes": [
+													{
+														"key": "rel",
+														"value": {
+															"stringValue": "follows"
+														}
+													}
+												],
+												"droppedAttributesCount": 0
+											},
+											{
+												"traceId": "efefefefefefefefefefefefefefefef",
+												"spanId": "0a0a0a0a0a0a0a0a",
+												"attributes": [],
+												"droppedAttributesCount": 0
+											}
+										],
+										"droppedLinksCount": 0,
+										"status": {
+											"code": 0
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	]
+}

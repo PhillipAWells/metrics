@@ -1,0 +1,462 @@
+{
+	"_comment": "Neutral snapshot to ExportMetricsServiceRequest. A whole number is an integer (asInt, intValue), any other a double; whole doubles are avoided. Times are decimal strings.",
+	"cases": [
+		{
+			"name": "counter",
+			"temporality": "cumulative",
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": [
+					{
+						"scope": "worker",
+						"name": "jobs",
+						"kind": "counter",
+						"description": "Jobs seen",
+						"unit": "{job}",
+						"points": [
+							{
+								"attributes": {
+									"route": "/cart"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": 42
+							}
+						]
+					}
+				]
+			},
+			"expected": {
+				"resourceMetrics": [
+					{
+						"resource": {
+							"attributes": [
+								{
+									"key": "service.name",
+									"value": {
+										"stringValue": "checkout"
+									}
+								},
+								{
+									"key": "service.version",
+									"value": {
+										"stringValue": "1.4.2"
+									}
+								}
+							]
+						},
+						"scopeMetrics": [
+							{
+								"scope": {
+									"name": "worker"
+								},
+								"metrics": [
+									{
+										"name": "jobs",
+										"description": "Jobs seen",
+										"unit": "{job}",
+										"sum": {
+											"dataPoints": [
+												{
+													"attributes": [
+														{
+															"key": "route",
+															"value": {
+																"stringValue": "/cart"
+															}
+														}
+													],
+													"startTimeUnixNano": "1700000000000000000",
+													"timeUnixNano": "1700000060000000000",
+													"asInt": "42"
+												}
+											],
+											"aggregationTemporality": 2,
+											"isMonotonic": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "counter, delta",
+			"temporality": "delta",
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": [
+					{
+						"scope": "worker",
+						"name": "jobs",
+						"kind": "counter",
+						"description": "Jobs seen",
+						"unit": "{job}",
+						"points": [
+							{
+								"attributes": {
+									"route": "/cart"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": 42
+							}
+						]
+					}
+				]
+			},
+			"expected": {
+				"resourceMetrics": [
+					{
+						"resource": {
+							"attributes": [
+								{
+									"key": "service.name",
+									"value": {
+										"stringValue": "checkout"
+									}
+								},
+								{
+									"key": "service.version",
+									"value": {
+										"stringValue": "1.4.2"
+									}
+								}
+							]
+						},
+						"scopeMetrics": [
+							{
+								"scope": {
+									"name": "worker"
+								},
+								"metrics": [
+									{
+										"name": "jobs",
+										"description": "Jobs seen",
+										"unit": "{job}",
+										"sum": {
+											"dataPoints": [
+												{
+													"attributes": [
+														{
+															"key": "route",
+															"value": {
+																"stringValue": "/cart"
+															}
+														}
+													],
+													"startTimeUnixNano": "1700000000000000000",
+													"timeUnixNano": "1700000060000000000",
+													"asInt": "42"
+												}
+											],
+											"aggregationTemporality": 1,
+											"isMonotonic": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "empty",
+			"temporality": "cumulative",
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": []
+			},
+			"expected": {
+				"resourceMetrics": []
+			}
+		},
+		{
+			"name": "gauge",
+			"temporality": "cumulative",
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": [
+					{
+						"scope": "host",
+						"name": "cpu.ratio",
+						"kind": "gauge",
+						"description": "CPU load",
+						"unit": "1",
+						"points": [
+							{
+								"attributes": {},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": 0.75
+							}
+						]
+					}
+				]
+			},
+			"expected": {
+				"resourceMetrics": [
+					{
+						"resource": {
+							"attributes": [
+								{
+									"key": "service.name",
+									"value": {
+										"stringValue": "checkout"
+									}
+								},
+								{
+									"key": "service.version",
+									"value": {
+										"stringValue": "1.4.2"
+									}
+								}
+							]
+						},
+						"scopeMetrics": [
+							{
+								"scope": {
+									"name": "host"
+								},
+								"metrics": [
+									{
+										"name": "cpu.ratio",
+										"description": "CPU load",
+										"unit": "1",
+										"gauge": {
+											"dataPoints": [
+												{
+													"attributes": [],
+													"startTimeUnixNano": "1700000000000000000",
+													"timeUnixNano": "1700000060000000000",
+													"asDouble": 0.75
+												}
+											]
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "histogram",
+			"temporality": "cumulative",
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": [
+					{
+						"scope": "http",
+						"name": "request.duration",
+						"kind": "histogram",
+						"description": "",
+						"unit": "s",
+						"points": [
+							{
+								"attributes": {
+									"route": "/cart"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"count": 4,
+								"sum": 3.25,
+								"bounds": [
+									0.1,
+									0.5,
+									1
+								],
+								"bucketCounts": [
+									1,
+									2,
+									0,
+									1
+								]
+							}
+						]
+					}
+				]
+			},
+			"expected": {
+				"resourceMetrics": [
+					{
+						"resource": {
+							"attributes": [
+								{
+									"key": "service.name",
+									"value": {
+										"stringValue": "checkout"
+									}
+								},
+								{
+									"key": "service.version",
+									"value": {
+										"stringValue": "1.4.2"
+									}
+								}
+							]
+						},
+						"scopeMetrics": [
+							{
+								"scope": {
+									"name": "http"
+								},
+								"metrics": [
+									{
+										"name": "request.duration",
+										"unit": "s",
+										"histogram": {
+											"dataPoints": [
+												{
+													"attributes": [
+														{
+															"key": "route",
+															"value": {
+																"stringValue": "/cart"
+															}
+														}
+													],
+													"startTimeUnixNano": "1700000000000000000",
+													"timeUnixNano": "1700000060000000000",
+													"count": "4",
+													"sum": 3.25,
+													"bucketCounts": [
+														"1",
+														"2",
+														"0",
+														"1"
+													],
+													"explicitBounds": [
+														0.1,
+														0.5,
+														1
+													]
+												}
+											],
+											"aggregationTemporality": 2
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "up-down counter",
+			"temporality": "cumulative",
+			"input": {
+				"resource": {
+					"attributes": {
+						"service.name": "checkout",
+						"service.version": "1.4.2"
+					}
+				},
+				"families": [
+					{
+						"scope": "worker",
+						"name": "queue.depth",
+						"kind": "up_down_counter",
+						"description": "Jobs seen",
+						"unit": "{job}",
+						"points": [
+							{
+								"attributes": {
+									"route": "/cart"
+								},
+								"startTimeUnixNano": "1700000000000000000",
+								"timeUnixNano": "1700000060000000000",
+								"value": -3
+							}
+						]
+					}
+				]
+			},
+			"expected": {
+				"resourceMetrics": [
+					{
+						"resource": {
+							"attributes": [
+								{
+									"key": "service.name",
+									"value": {
+										"stringValue": "checkout"
+									}
+								},
+								{
+									"key": "service.version",
+									"value": {
+										"stringValue": "1.4.2"
+									}
+								}
+							]
+						},
+						"scopeMetrics": [
+							{
+								"scope": {
+									"name": "worker"
+								},
+								"metrics": [
+									{
+										"name": "queue.depth",
+										"description": "Jobs seen",
+										"unit": "{job}",
+										"sum": {
+											"dataPoints": [
+												{
+													"attributes": [
+														{
+															"key": "route",
+															"value": {
+																"stringValue": "/cart"
+															}
+														}
+													],
+													"startTimeUnixNano": "1700000000000000000",
+													"timeUnixNano": "1700000060000000000",
+													"asInt": "-3"
+												}
+											],
+											"aggregationTemporality": 2,
+											"isMonotonic": false
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	]
+}

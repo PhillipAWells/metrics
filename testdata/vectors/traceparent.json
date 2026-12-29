@@ -1,0 +1,180 @@
+{
+	"_comment": "W3C headers. valid: the parsed context; tracestate null means dropped or absent. rejected: no context at all.",
+	"valid": [
+		{
+			"name": "sampled",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": true,
+				"tracestate": null
+			}
+		},
+		{
+			"name": "not sampled",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-00",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": false,
+				"tracestate": null
+			}
+		},
+		{
+			"name": "other flag bits ignored",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-fe",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": false,
+				"tracestate": null
+			}
+		},
+		{
+			"name": "with tracestate",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			"tracestate": "vendor=opaque",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": true,
+				"tracestate": "vendor=opaque"
+			}
+		},
+		{
+			"name": "blank members skipped",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			"tracestate": " a=1 ,, b=2 ",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": true,
+				"tracestate": "a=1,b=2"
+			}
+		},
+		{
+			"name": "tenant key",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			"tracestate": "1x@sys=v",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": true,
+				"tracestate": "1x@sys=v"
+			}
+		},
+		{
+			"name": "32 members",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			"tracestate": "k0=v,k1=v,k2=v,k3=v,k4=v,k5=v,k6=v,k7=v,k8=v,k9=v,k10=v,k11=v,k12=v,k13=v,k14=v,k15=v,k16=v,k17=v,k18=v,k19=v,k20=v,k21=v,k22=v,k23=v,k24=v,k25=v,k26=v,k27=v,k28=v,k29=v,k30=v,k31=v",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": true,
+				"tracestate": "k0=v,k1=v,k2=v,k3=v,k4=v,k5=v,k6=v,k7=v,k8=v,k9=v,k10=v,k11=v,k12=v,k13=v,k14=v,k15=v,k16=v,k17=v,k18=v,k19=v,k20=v,k21=v,k22=v,k23=v,k24=v,k25=v,k26=v,k27=v,k28=v,k29=v,k30=v,k31=v"
+			}
+		},
+		{
+			"name": "33 members dropped",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			"tracestate": "k0=v,k1=v,k2=v,k3=v,k4=v,k5=v,k6=v,k7=v,k8=v,k9=v,k10=v,k11=v,k12=v,k13=v,k14=v,k15=v,k16=v,k17=v,k18=v,k19=v,k20=v,k21=v,k22=v,k23=v,k24=v,k25=v,k26=v,k27=v,k28=v,k29=v,k30=v,k31=v,k32=v",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": true,
+				"tracestate": null
+			}
+		},
+		{
+			"name": "over 512 bytes dropped",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			"tracestate": "a=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,b=yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": true,
+				"tracestate": null
+			}
+		},
+		{
+			"name": "duplicate key dropped",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			"tracestate": "a=1,a=2",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": true,
+				"tracestate": null
+			}
+		},
+		{
+			"name": "uppercase key dropped",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			"tracestate": "A=1",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": true,
+				"tracestate": null
+			}
+		},
+		{
+			"name": "member without value dropped",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+			"tracestate": "a",
+			"expected": {
+				"traceId": "0af7651916cd43dd8448eb211c80319c",
+				"spanId": "b7ad6b7169203331",
+				"sampled": true,
+				"tracestate": null
+			}
+		}
+	],
+	"rejected": [
+		{
+			"name": "empty",
+			"traceparent": ""
+		},
+		{
+			"name": "version ff",
+			"traceparent": "ff-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+		},
+		{
+			"name": "future version",
+			"traceparent": "01-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+		},
+		{
+			"name": "uppercase",
+			"traceparent": "00-0AF7651916CD43DD8448EB211C80319C-B7AD6B7169203331-01"
+		},
+		{
+			"name": "zero trace id",
+			"traceparent": "00-00000000000000000000000000000000-b7ad6b7169203331-01"
+		},
+		{
+			"name": "zero span id",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-0000000000000000-01"
+		},
+		{
+			"name": "short flags",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-1"
+		},
+		{
+			"name": "trailing data",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01-x"
+		},
+		{
+			"name": "leading space",
+			"traceparent": " 00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+		},
+		{
+			"name": "not hex",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-0g"
+		},
+		{
+			"name": "trailing newline",
+			"traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01\n"
+		}
+	]
+}

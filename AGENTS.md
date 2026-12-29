@@ -31,7 +31,14 @@
 Application metrics collection.
 
 - Check: `sh scripts/check.sh`
+- One package in `packages/metrics`: `yarn build`, `yarn test`, `yarn lint` there. `test/runtime-neutral.test.ts` needs a build first.
+- This repository is public. Put no private names, hostnames, email addresses or local paths in any file or commit message.
+- `testdata/vectors/` is shared with other implementations. Change behaviour and its vectors together; keep the `_comment` of each file true.
+- Keep `src/` free of Node.js and DOM APIs. Reach host globals through `src/platform.ts` only.
+- Record paths never throw, block or grow without bound. Errors and diagnostics carry no values, URLs or headers.
+- Keep `src/prometheus*.ts` and `src/units.ts` out of the root entry.
 
 ## Read on demand
 
 - `README.md`: before changing installation or usage.
+- `packages/metrics/SPEC.md`: before changing public behaviour.

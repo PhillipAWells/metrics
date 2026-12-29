@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { Utf8Length } from '../src/attributes.js';
 import { KEEPALIVE_BUDGET, OtlpExporter, type IOtlpExporterOptions } from '../src/export/otlp-exporter.js';
 import type { IMetricSnapshot } from '../src/metrics/snapshot.js';
 import type { ISpanData } from '../src/trace/span.js';
-import { FakeFetch, Response, Snapshot } from './helpers.js';
+import { FakeFetch, Resource, Response, Snapshot } from './helpers.js';
 
 const endpoint = 'https://c.example.com';
 
@@ -205,8 +206,31 @@ describe('otlp exporter', () => {
 		expect(fetch.calls[1]!.init.body.length).toBeLessThanOrEqual(15_000);
 		expect(await exporter.Export(Metrics(1), { keepalive: true, budget: { remaining: 0 } })).toEqual({ dropped: 2 });
 		await exporter.Export(Metrics(1, 1, 500));
-		// What was dropped was not acknowledged and is still sent.
-		expect(Object.keys(Sent(fetch.calls[2]!.init.body))).toContain('c');
+		// What was dropped was not acknowledged and is still sent: all of h, and only what is new of c.
+		const sent = JSON.parse(fetch.calls[2]!.init.body).resourceMetrics[0].scopeMetrics[0].metrics;
+		expect(sent[0]).toMatchObject({ name: 'c' });
+		expect(sent[0].sum.dataPoints).toHaveLength(400);
+		expect(sent[1]).toMatchObject({ name: 'h' });
+		expect(sent[1].histogram.dataPoints).toHaveLength(500);
+	});
+
+	it('counts the resource against the keepalive budget', async () => {
+		const { fetch, exporter } = Exporter();
+		const resource = Resource(Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`r${i}`, 'é'.repeat(500)])));
+		const result = await exporter.Export({ ...Metrics(1, 1, 100), resource }, { keepalive: true, budget: { remaining: 15_000 } });
+		expect(result.dropped).toBe(300);
+		expect(fetch.calls).toHaveLength(0);
+		await exporter.Export({ ...Metrics(1), resource }, { keepalive: true, budget: { remaining: 15_000 } });
+		expect(Utf8Length(fetch.calls[0]!.init.body)).toBeLessThanOrEqual(15_000);
+	});
+
+	it('counts each scope name against the keepalive budget', async () => {
+		const { fetch, exporter } = Exporter();
+		const [counter] = Metrics(1).families;
+		const families = Array.from({ length: 10 }, (_, i) => ({ ...counter!, scope: `${i}`.repeat(1000) }));
+		const result = await exporter.Export({ ...Metrics(1), families }, { keepalive: true, budget: { remaining: 5000 } });
+		expect(result.dropped).toBeGreaterThan(0);
+		expect(Utf8Length(fetch.calls[0]!.init.body)).toBeLessThanOrEqual(5000);
 	});
 
 	it('requires a fetch and a good endpoint', () => {

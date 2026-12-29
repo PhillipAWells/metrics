@@ -1,7 +1,7 @@
 import { DEFAULT_LIMITS, MakeAttributes, type ILimits, type TAttributes } from './attributes.js';
 import { SYSTEM_CLOCK, ToNanos, type IClock } from './clock.js';
 import { DropCounters, type IDiagnostic, type TDiagnosticHandler, type TSignal } from './diagnostics.js';
-import { ExportError } from './errors.js';
+import { ExportError, TelemetryError } from './errors.js';
 import { BatchQueue } from './export/queue.js';
 import { KEEPALIVE_BUDGET } from './export/otlp-exporter.js';
 import type { IExportContext, IExportResult } from './export/types.js';
@@ -55,6 +55,29 @@ const FLUSH_TIMEOUT_MS = 10_000;
 const SHUTDOWN_TIMEOUT_MS = 5_000;
 const SELF_SCOPE = 'pawells-metrics';
 
+/** Limits where 0 means "none of these". The others need at least 1. */
+const ZERO_ALLOWED: ReadonlySet<keyof ILimits> = new Set([
+	'maxAttributes',
+	'maxArrayLength',
+	'maxEventsPerSpan',
+	'maxLinksPerSpan',
+	'maxAttributesPerEvent',
+	'maxInstruments',
+	'queueSize',
+]);
+
+/** The defaults with the overrides that are not `undefined`. A bad limit could hang a flush. */
+function ResolveLimits(overrides: Partial<ILimits> = {}): Readonly<ILimits> {
+	const limits: ILimits = { ...DEFAULT_LIMITS };
+	for (const name of Object.keys(DEFAULT_LIMITS) as (keyof ILimits)[]) {
+		const value = overrides[name];
+		if (value === undefined) continue;
+		if (!Number.isInteger(value) || value < (ZERO_ALLOWED.has(name) ? 0 : 1)) throw new TelemetryError('invalid_config');
+		limits[name] = value;
+	}
+	return Object.freeze(limits);
+}
+
 /** `work`, or `fallback` after `ms`. */
 function Within<T>(ms: number, work: Promise<T>, fallback: T): Promise<T> {
 	return new Promise((resolve) => {
@@ -85,10 +108,11 @@ export class Telemetry {
 	private _Shutdown: Promise<IFlushReport> | undefined;
 
 	/**
-	 * @throws {TelemetryError} without a service name, or with span exporters and no random source
+	 * @throws {TelemetryError} without a service name, with a bad limit, or with span exporters and no
+	 * random source
 	 */
 	public constructor(options: ITelemetryOptions) {
-		const limits = Object.freeze({ ...DEFAULT_LIMITS, ...options.limits });
+		const limits = ResolveLimits(options.limits);
 		const spanExporters = options.spanExporters ?? [];
 		this._Limits = limits;
 		this._Clock = options.clock ?? SYSTEM_CLOCK;
@@ -160,7 +184,8 @@ export class Telemetry {
 
 	/**
 	 * Exports the current metrics and every queued span. Never rejects. With `keepalive` every
-	 * request is started before this returns, metrics first, within 60 KiB in total.
+	 * request is started before this returns, metrics first, within 60 KiB in total. That holds only
+	 * for exporters that send synchronously: `OtlpExporter` needs `headers` that are not a promise.
 	 */
 	public ForceFlush(options: { timeoutMs?: number; keepalive?: boolean } = {}): Promise<IFlushReport> {
 		if (this._Shutdown !== undefined) return this._Shutdown;
@@ -175,30 +200,30 @@ export class Telemetry {
 			this._Draining?.Cancel();
 			this._Meters.stopped = true;
 			const exporters = new Set([...this._MetricLanes, ...this._SpanLanes].map((lane) => lane.exporter));
+			let closing: Promise<unknown> | undefined;
+			// Both paths below end here, so each exporter is shut down once.
+			const close = (): Promise<unknown> =>
+				(closing ??= Promise.all(
+					[...exporters].map(async (exporter) => {
+						try {
+							await exporter.Shutdown?.();
+						} catch {
+							// The other exporters still shut down.
+						}
+					}),
+				));
 			const flush = this._Flush(timeoutMs, false);
 			this._Shutdown = Within(
 				timeoutMs,
 				flush.then(async (report) => {
-					await Promise.all(
-						[...exporters].map(async (exporter) => {
-							try {
-								await exporter.Shutdown?.();
-							} catch {
-								// The other exporters still shut down.
-							}
-						}),
-					);
+					await close();
 					return report;
 				}),
 				undefined,
-			).then(async (report) => {
+			).then((report) => {
 				if (report !== undefined) return report;
 				// Retrying exporters must stop even when the flush did not finish.
-				for (const exporter of exporters) {
-					void Promise.resolve()
-						.then(() => exporter.Shutdown?.())
-						.catch(() => undefined);
-				}
+				void close();
 				return flush;
 			});
 		}

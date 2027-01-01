@@ -10,10 +10,10 @@ The API is specified in [SPEC.md](./SPEC.md).
 
 ## Installation
 
-Only development builds of 2.0.0 are published, under the `dev` tag:
+Version 2.0.0 is not released yet. Once released:
 
 ```bash
-yarn add @pawells/metrics@dev
+yarn add @pawells/metrics
 ```
 
 The package is ESM-only, has no dependencies and supports Node.js 22 and later, current browsers and React Native. Where `crypto.getRandomValues` is missing, pass `random` to `Telemetry`.

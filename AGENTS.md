@@ -24,21 +24,30 @@
 - Use Yarn Berry only.
 - Support all Node LTS versions that are not end-of-life.
 - Publish only through CI.
+
+### Rust
+
+- Use the latest stable Rust.
+- Format with `rustfmt`.
+- Treat Clippy warnings as errors.
+- Publish nothing to crates.io.
 <!-- <<< baseline -->
 
 ## Project
 
-Application metrics collection.
+Application metrics and tracing. The TypeScript package is in `packages/metrics`, the Rust crate in `crates/metrics`.
 
 - Check: `sh scripts/check.sh`
 - One package in `packages/metrics`: `yarn build`, `yarn test`, `yarn lint` there. `test/runtime-neutral.test.ts` needs a build first.
 - This repository is public. Put no private names, hostnames, email addresses or local paths in any file or commit message.
-- `testdata/vectors/` is shared with other implementations. Change behaviour and its vectors together; keep the `_comment` of each file true.
-- Keep `src/` free of Node.js and DOM APIs. Reach host globals through `src/platform.ts` only.
+- `testdata/vectors/` is shared by both languages. Change behaviour and its vectors together; keep the `_comment` of each file true.
+- The crate builds from its own directory. A test that reads files outside it is listed in `exclude` in its `Cargo.toml`.
+- Everything in `pawells-metrics` except the `http` feature builds for `wasm32-unknown-unknown`.
+- Keep `packages/metrics/src/` free of Node.js and DOM APIs. Reach host globals through `platform.ts` only.
 - Record paths never throw, block or grow without bound. Errors and diagnostics carry no values, URLs or headers.
 - Keep `src/prometheus*.ts` and `src/units.ts` out of the root entry.
 
 ## Read on demand
 
 - `README.md`: before changing installation or usage.
-- `packages/metrics/SPEC.md`: before changing public behaviour.
+- `packages/metrics/SPEC.md`, `crates/metrics/SPEC.md`: before changing public behaviour.

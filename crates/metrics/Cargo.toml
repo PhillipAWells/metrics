@@ -1,0 +1,20 @@
+[package]
+name = "pawells-metrics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Metrics and traces aggregated in process, sent as OTLP/HTTP JSON or rendered as Prometheus text."
+readme = "README.md"
+keywords = ["metrics", "tracing", "telemetry", "opentelemetry", "otlp"]
+categories = ["development-tools::debugging", "development-tools::profiling"]
+
+[features]
+default = []
+
+[dependencies]
+
+[lints]
+workspace = true

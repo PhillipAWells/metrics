@@ -15,10 +15,10 @@ Application metrics and tracing, sent as OTLP/HTTP JSON.
 
 ## Installation
 
-Version 2.0.0 is not released yet. Once released:
+Only dev builds of 2.0.0 are published so far. Without `@dev` you get an empty placeholder.
 
 ```bash
-yarn add @pawells/metrics
+yarn add @pawells/metrics@dev
 ```
 
 ## Usage

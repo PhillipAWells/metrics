@@ -12,14 +12,21 @@ Application metrics and tracing, sent as OTLP/HTTP JSON.
 | Package | Description |
 |---|---|
 | [`@pawells/metrics`](./packages/metrics/README.md) | Metrics and traces for browsers, Node.js and React Native |
+| [`pawells-metrics`](./crates/metrics/README.md) | Metrics and traces for Rust, native and WebAssembly |
 
 ## Installation
+
+### npm package
 
 Only dev builds of 2.0.0 are published so far. Without `@dev` you get an empty placeholder.
 
 ```bash
 yarn add @pawells/metrics@dev
 ```
+
+### Rust crate
+
+The crate is published to a public Cargo registry, not to crates.io. No version is published yet. The [crate README](./crates/metrics/README.md) shows how to add the registry and choose features.
 
 ## Usage
 
@@ -32,7 +39,7 @@ telemetry.Meter('jobs').Counter('jobs.done').Add(1);
 await telemetry.Shutdown();
 ```
 
-See the [package README](./packages/metrics/README.md) and [specification](./packages/metrics/SPEC.md).
+See the [package README](./packages/metrics/README.md) and [specification](./packages/metrics/SPEC.md). For Rust, see the [crate README](./crates/metrics/README.md) and [specification](./crates/metrics/SPEC.md).
 
 ## Development
 

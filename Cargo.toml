@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+# One version for the whole repository: crates inherit it, and packages under `packages/` match it.
+[workspace.package]
+version = "2.0.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.99"
+publish = ["pawells"]
+repository = "https://github.com/PhillipAWells/metrics"
+
+[workspace.dependencies]
+pawells-core = { version = "4.0.0-dev.4", registry = "pawells", default-features = false }
+pawells-core-native = { version = "4.0.0-dev.4", registry = "pawells", default-features = false }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# No debuginfo: test binaries and the target directory are about half the size.
+[profile.dev]
+debug = 0

@@ -41,6 +41,7 @@ Application metrics and tracing. The TypeScript package is in `packages/metrics`
 - One package in `packages/metrics`: `yarn build`, `yarn test`, `yarn lint` there. `test/runtime-neutral.test.ts` needs a build first.
 - This repository is public. Put no private names, hostnames, email addresses or local paths in any file or commit message.
 - `testdata/vectors/` is shared by both languages. Change behaviour and its vectors together; keep the `_comment` of each file true.
+- Test the crate with `cargo test -p pawells-metrics --all-features`. No feature is on by default and each builds alone.
 - The crate builds from its own directory. A test that reads files outside it is listed in `exclude` in its `Cargo.toml`.
 - Everything in `pawells-metrics` except the `http` feature builds for `wasm32-unknown-unknown`.
 - Keep `packages/metrics/src/` free of Node.js and DOM APIs. Reach host globals through `platform.ts` only.

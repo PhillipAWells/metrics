@@ -10,11 +10,32 @@ description = "Metrics and traces aggregated in process, sent as OTLP/HTTP JSON 
 readme = "README.md"
 keywords = ["metrics", "tracing", "telemetry", "opentelemetry", "otlp"]
 categories = ["development-tools::debugging", "development-tools::profiling"]
+# These tests read the shared vectors, which are outside the crate.
+exclude = ["tests/vectors_encoding.rs", "tests/vectors_model.rs"]
 
 [features]
 default = []
+# Redaction of attributes and text, and screening of label names.
+redaction = ["pawells-core/secrets"]
+# Prometheus name translation, text 0.0.4 encoding and `scrape`.
+prometheus = ["redaction"]
+# The OTLP/JSON encoders, the endpoint policy and the exporters.
+otlp = ["redaction", "pawells-core/uri", "dep:serde_json"]
+# Native sending: the HTTP transport and the sender threads. Not for wasm32.
+http = ["otlp", "dep:pawells-core-native", "pawells-core/http"]
+# The test kit: fixed ids, in-memory exporters and exporter contracts.
+testing = ["pawells-core/testing"]
 
 [dependencies]
+pawells-core = { workspace = true, features = ["clock", "ids", "encoding", "resilience", "sync"] }
+pawells-core-native = { workspace = true, optional = true, features = ["http-client", "tls"] }
+serde_json = { workspace = true, optional = true }
+thiserror.workspace = true
+
+[dev-dependencies]
+pawells-core-native = { workspace = true, features = ["clock", "entropy", "testing"] }
+pawells-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
 
 [lints]
 workspace = true

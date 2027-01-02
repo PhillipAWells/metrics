@@ -5,7 +5,6 @@ use pawells_metrics::{
     TelemetryError, TraceId, TraceIdRatio,
 };
 
-const VECTORS: &str = include_str!("golden/traceidratio_vectors.txt");
 const RATIOS: [f64; 6] = [0.0, 0.1, 0.25, 0.5, 0.9, 1.0];
 
 fn trace(n: u8) -> TraceId {
@@ -51,34 +50,6 @@ fn ratio_zero_samples_nothing_and_one_samples_everything() {
     let max = trace(0xff);
     assert_eq!(decide(&one, None, max), Decision::Sample);
     assert_eq!(decide(&zero, None, max), Decision::Drop);
-}
-
-#[test]
-fn stored_vectors_are_reproduced() {
-    let samplers: Vec<TraceIdRatio> = RATIOS
-        .iter()
-        .map(|r| TraceIdRatio::new(*r).unwrap())
-        .collect();
-    let mut rows = 0;
-    for line in VECTORS
-        .lines()
-        .filter(|l| !l.starts_with('#') && !l.is_empty())
-    {
-        let mut fields = line.split(' ');
-        let id: TraceId = fields.next().unwrap().parse().unwrap();
-        let expected: Vec<&str> = fields.collect();
-        assert_eq!(expected.len(), RATIOS.len(), "{line}");
-        for (sampler, want) in samplers.iter().zip(expected) {
-            let got = if decide(sampler, None, id).is_sampled() {
-                "1"
-            } else {
-                "0"
-            };
-            assert_eq!(got, want, "{line} at threshold {}", sampler.threshold());
-        }
-        rows += 1;
-    }
-    assert!(rows >= 50, "only {rows} vectors");
 }
 
 #[test]

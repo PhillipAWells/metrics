@@ -26,6 +26,7 @@ fn array<'a>(value: &'a Value, key: &str) -> &'a [Value] {
 fn sampling() {
     let file = vectors("sampling");
     let ratios = array(&file, "ratios");
+    assert!(array(&file, "cases").len() >= 50);
     for case in array(&file, "cases") {
         let trace_id: TraceId = case["traceId"].as_str().unwrap().parse().unwrap();
         for (ratio, expected) in ratios.iter().zip(array(case, "decisions")) {

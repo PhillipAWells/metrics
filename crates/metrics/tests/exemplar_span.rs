@@ -1,21 +1,19 @@
-//! Exemplars recorded inside a span carry that span's ids, and the scrape agrees with the export
-//! (M2-6a).
+//! Exemplars recorded inside a span carry that span's ids, and they match the exported span
+//! (feature `testing`).
 
-#[cfg(feature = "prometheus")]
+#![cfg(feature = "testing")]
+
 use std::sync::Arc;
 use std::time::Duration;
 
 use pawells_core::clock::ManualClock;
 use pawells_core::ids::SeededEntropy;
-#[cfg(feature = "prometheus")]
 use pawells_metrics::SpanData;
-#[cfg(feature = "prometheus")]
 use pawells_metrics::{
     AlwaysOff, Attributes, EntropyIds, Exemplar, InMemorySpanExporter, Key, Point, Resource,
     Sampler, Telemetry, Value,
 };
 
-#[cfg(feature = "prometheus")]
 const FLUSH: Duration = Duration::from_secs(1);
 
 fn telemetry(sampler: Option<Arc<dyn Sampler>>) -> (Telemetry, Arc<InMemorySpanExporter>) {
@@ -55,7 +53,6 @@ fn exemplars(telemetry: &Telemetry, name: &str) -> Vec<Exemplar> {
     }
 }
 
-#[cfg(feature = "prometheus")]
 fn span_named<'a>(spans: &'a [SpanData], name: &str) -> &'a SpanData {
     spans
         .iter()
@@ -127,4 +124,28 @@ fn exemplar_trace_id_matches_the_exported_span() {
     let found = exemplars(&telemetry, "jobs");
     assert_eq!(found[0].trace_id(), exported.context().trace_id);
     assert_eq!(found[0].span_id(), exported.context().span_id);
+}
+
+#[test]
+fn histogram_record_inside_a_sampled_span_lands_in_the_right_bucket_with_ids() {
+    let (telemetry, _) = telemetry(None);
+    let latency = telemetry
+        .meter("app")
+        .histogram("latency")
+        .buckets(&[1.0, 5.0])
+        .build()
+        .unwrap();
+    let job = telemetry.tracer("app").span("job").start();
+    let ids = job.context().clone();
+    {
+        let _guard = job.enter();
+        latency.record(3.0, &Attributes::new());
+    }
+    job.end();
+
+    let found = exemplars(&telemetry, "latency");
+    assert_eq!(found.len(), 1);
+    assert_eq!(found[0].value(), 3.0);
+    assert_eq!(found[0].trace_id(), ids.trace_id);
+    assert_eq!(found[0].span_id(), ids.span_id);
 }

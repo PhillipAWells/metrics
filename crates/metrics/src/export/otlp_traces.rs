@@ -290,3 +290,24 @@ impl SpanExporter for OtlpTraceExporter {
         ExporterStats::new(state.sent, state.rejected, state.failed)
     }
 }
+
+#[cfg(all(test, feature = "testing"))]
+mod tests {
+    use std::sync::Arc;
+
+    use super::OtlpTraceExporter;
+    use crate::{Endpoint, EndpointOptions, RecordingTransport};
+
+    #[test]
+    fn the_request_takes_the_encoded_body_without_a_copy() {
+        let endpoint =
+            Endpoint::parse("https://otel.example.com", &EndpointOptions::default()).unwrap();
+        let exporter = OtlpTraceExporter::builder(endpoint, Arc::new(RecordingTransport::new()))
+            .build()
+            .unwrap();
+        let bytes = b"{}".to_vec();
+        let pointer = bytes.as_ptr();
+        let request = exporter.request(bytes);
+        assert_eq!(request.body().as_ptr(), pointer);
+    }
+}

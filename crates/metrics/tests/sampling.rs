@@ -1,4 +1,4 @@
-//! Samplers (M2-2).
+//! Samplers.
 
 use pawells_metrics::{
     AlwaysOff, AlwaysOn, Attributes, Decision, ParentBased, Sampler, SpanContext, SpanId, SpanKind,

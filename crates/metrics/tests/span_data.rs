@@ -1,4 +1,4 @@
-//! Span data model and limits (M2-1).
+//! Span data model and limits.
 
 use pawells_metrics::{
     Attributes, Key, Resource, SpanContext, SpanData, SpanEvent, SpanId, SpanKind, SpanLimits,

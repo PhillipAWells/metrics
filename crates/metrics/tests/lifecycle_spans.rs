@@ -1,4 +1,4 @@
-//! Tests for `force_flush`, `shutdown` and the last-drop flush over the span lanes (M2-4c).
+//! Tests for `force_flush`, `shutdown` and the last-drop flush over the span lanes.
 
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};

@@ -1,4 +1,4 @@
-//! Tests for `SpanExporter`, `NullSpanExporter` and `InMemorySpanExporter` (M2-4a).
+//! Tests for `SpanExporter`, `NullSpanExporter` and `InMemorySpanExporter`.
 
 use std::time::Duration;
 

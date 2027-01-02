@@ -1,4 +1,4 @@
-//! Sans-io batch queue (M2-3c).
+//! Sans-io batch queue.
 
 use std::sync::{Arc, Mutex};
 use std::thread;

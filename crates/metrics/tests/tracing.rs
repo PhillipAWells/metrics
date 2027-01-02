@@ -1,4 +1,4 @@
-//! Tests for spans through `Telemetry::tracer` and the span lanes (M2-4c).
+//! Tests for spans through `Telemetry::tracer` and the span lanes.
 
 #![cfg(feature = "testing")]
 

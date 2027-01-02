@@ -4,6 +4,7 @@ use std::borrow::Borrow;
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
 use std::fmt;
+use std::str::FromStr;
 use std::sync::Arc;
 
 use crate::error::TelemetryError;
@@ -77,10 +78,10 @@ impl Borrow<str> for Key {
     }
 }
 
-impl TryFrom<&str> for Key {
-    type Error = TelemetryError;
+impl FromStr for Key {
+    type Err = TelemetryError;
 
-    fn try_from(key: &str) -> Result<Self, Self::Error> {
+    fn from_str(key: &str) -> Result<Self, Self::Err> {
         Self::new(key)
     }
 }

@@ -56,7 +56,7 @@ fn key_validation() {
     assert!(Key::new("a".repeat(Key::MAX_LEN + 1)).is_err());
     assert!(Key::new("a".repeat(Key::MAX_LEN)).is_ok());
     assert!(Key::new("http.method").is_ok());
-    assert_eq!(Key::try_from("x").unwrap().as_str(), "x");
+    assert_eq!("x".parse::<Key>().unwrap().as_str(), "x");
     assert_eq!(
         Key::try_from(String::new()),
         Err(TelemetryError::InvalidLabel)
